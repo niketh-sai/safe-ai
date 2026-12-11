@@ -9,7 +9,7 @@
   <script>
     try {
       const savedTheme = localStorage.getItem('claimcheck-theme');
-      document.documentElement.dataset.theme = savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = savedTheme || 'dark';
     } catch { document.documentElement.dataset.theme = 'light'; }
   </script>
   <style>
@@ -246,6 +246,76 @@
     :root[data-theme="dark"] .ambient { opacity: .75; }
     :root[data-theme="dark"] .status-dot { box-shadow: 0 0 0 3px rgba(32,160,107,.18); }
     .topbar, .editor, .side-card, textarea, .claim, .summary-card, .reference-match, .secondary-button, .theme-toggle, .text-button { transition-duration: .2s; }
+    :root[data-theme="light"] { --ink: #171717; --muted: #666; --line: #dedede; --blue: #f50514; --blue-dark: #cf0010; --panel: #fff; }
+    :root[data-theme="light"] body { background: radial-gradient(ellipse at 12% 0%, rgba(245,5,20,.045), transparent 31rem), radial-gradient(ellipse at 92% 22%, rgba(20,20,20,.035), transparent 28rem), #f7f7f7; }
+    :root[data-theme="light"] .topbar { border-color: #e1e1e1; background: rgba(255,255,255,.88); }
+    :root[data-theme="light"] .brand-mark { background: linear-gradient(145deg, #111, #292929); color: #f50514; box-shadow: 0 4px 12px rgba(0,0,0,.13); }
+    :root[data-theme="light"] .theme-toggle:hover { border-color: rgba(245,5,20,.38); background: #fff5f5; color: #c90010; }
+    :root[data-theme="light"] .eyebrow { color: #d80010; }
+    :root[data-theme="light"] h1 { background-image: linear-gradient(100deg, #111 0%, #555 68%, #f50514 100%); }
+    :root[data-theme="light"] .editor { box-shadow: 0 12px 35px rgba(0,0,0,.055); }
+    :root[data-theme="light"] .editor:hover { border-color: rgba(245,5,20,.3); box-shadow: 0 16px 38px rgba(0,0,0,.08), 0 0 18px rgba(245,5,20,.045); }
+    :root[data-theme="light"] .editor::before { background: linear-gradient(90deg, #161616, #777 48%, #f50514); }
+    :root[data-theme="light"] .text-button:hover { background: #f2f2f2; color: #151515; }
+    :root[data-theme="light"] .field-number, :root[data-theme="light"] .step-icon { background: #f0f0f0; color: #d70010; }
+    :root[data-theme="light"] textarea:focus { border-color: #f50514; box-shadow: 0 0 0 3px rgba(245,5,20,.11); }
+    :root[data-theme="light"] .primary-button { background: linear-gradient(110deg, #e60012, #f50514); box-shadow: 0 4px 12px rgba(245,5,20,.2); }
+    :root[data-theme="light"] .primary-button:hover:not(:disabled) { background: linear-gradient(110deg, #cf0010, #ef1020); box-shadow: 0 7px 18px rgba(245,5,20,.27); }
+    :root[data-theme="light"] .theme-toggle:hover, :root[data-theme="light"] .theme-toggle:focus-visible, :root[data-theme="light"] .filter-button:focus-visible { border-color: rgba(245,5,20,.42); outline-color: rgba(245,5,20,.35); }
+    :root[data-theme="light"] .side-card:hover { border-color: #d2d2d2; box-shadow: 0 10px 24px rgba(0,0,0,.07); }
+    :root[data-theme="light"] .limit-card { border-color: #e1e1e1; background: #f8f8f8; }
+    :root[data-theme="light"] .limit-card .side-title svg { color: #d70010; }
+    :root[data-theme="light"] .filter-button:hover:not(:disabled) { border-color: rgba(245,5,20,.38); background: #fff5f5; color: #c90010; }
+    :root[data-theme="light"] .filter-button[aria-pressed="true"] { border-color: #f50514; background: linear-gradient(110deg, #df0011, #f50514); box-shadow: 0 3px 9px rgba(245,5,20,.2); }
+    :root[data-theme="light"] .claim:hover { border-color: #e7b8bb; box-shadow: 0 8px 18px rgba(0,0,0,.055), 0 0 0 1px rgba(245,5,20,.05); }
+    :root[data-theme="light"] .reference-match { border-left-color: #c6c6c6; background: linear-gradient(100deg, #f6f6f6, #fafafa); }
+    :root[data-theme="light"] .secondary-button:hover { border-color: #c9c9c9; background: #f5f5f5; }
+    :root[data-theme="dark"] {
+      --ink: #f2f2f2; --muted: #a1a1a1; --line: #333; --blue: #f50514; --blue-dark: #cf0010;
+      --panel: #151515; --green: #71d6a1; --amber: #efbf64; --red: #ff8585;
+    }
+    :root[data-theme="dark"] body { background: radial-gradient(ellipse at 12% 0%, rgba(245,5,20,.09), transparent 32rem), radial-gradient(ellipse at 92% 22%, rgba(224,224,224,.035), transparent 28rem), #0b0b0b; }
+    :root[data-theme="dark"] .topbar { border-color: #292929; background: rgba(18,18,18,.82); }
+    :root[data-theme="dark"] .brand-mark { background: linear-gradient(145deg, #1d1d1d, #303030); color: #f50514; box-shadow: 0 0 14px rgba(245,5,20,.14); }
+    :root[data-theme="dark"] .theme-toggle:hover { border-color: rgba(245,5,20,.5); background: #231719; color: #f2f2f2; }
+    :root[data-theme="dark"] .eyebrow { color: #f50514; }
+    :root[data-theme="dark"] h1 { background-image: linear-gradient(100deg, #f2f2f2 0%, #bfc3c8 68%, #f50514 100%); }
+    :root[data-theme="dark"] .editor { border-color: #333; background: #151515; box-shadow: 0 12px 35px rgba(0,0,0,.4); }
+    :root[data-theme="dark"] .editor::before { background: linear-gradient(90deg, #f2f2f2, #777 48%, #f50514); }
+    :root[data-theme="dark"] .editor:hover { border-color: rgba(224,224,224,.25); box-shadow: 0 16px 40px rgba(0,0,0,.5), 0 0 18px rgba(245,5,20,.12); }
+    :root[data-theme="dark"] .text-button:hover { background: #262626; color: #ebebeb; }
+    :root[data-theme="dark"] .field-number, :root[data-theme="dark"] .step-icon { background: #272727; color: #f50514; }
+    :root[data-theme="dark"] textarea { border-color: #393939; background: #101010; color: #f2f2f2; }
+    :root[data-theme="dark"] textarea::placeholder { color: #858585; }
+    :root[data-theme="dark"] textarea:hover { border-color: #777; }
+    :root[data-theme="dark"] textarea:focus { border-color: #f50514; background: #131313; box-shadow: 0 0 0 3px rgba(245,5,20,.17); }
+    :root[data-theme="dark"] .primary-button { background: linear-gradient(110deg, #d90010, #f50514); box-shadow: 0 4px 14px rgba(245,5,20,.24); }
+    :root[data-theme="dark"] .primary-button:hover:not(:disabled) { background: linear-gradient(110deg, #ee0011, #ff2634); box-shadow: 0 7px 20px rgba(245,5,20,.34); }
+    :root[data-theme="dark"] .theme-toggle { border-color: #383838; background: #191919; color: #bfc3c8; }
+    :root[data-theme="dark"] .theme-toggle:hover, :root[data-theme="dark"] .theme-toggle:focus-visible, :root[data-theme="dark"] .filter-button:focus-visible { border-color: rgba(245,5,20,.55); outline-color: rgba(245,5,20,.4); }
+    :root[data-theme="dark"] .side-card { border-color: #333; background: #151515; }
+    :root[data-theme="dark"] .side-card:hover { border-color: rgba(224,224,224,.25); box-shadow: 0 16px 35px rgba(0,0,0,.48), 0 0 16px rgba(245,5,20,.1); }
+    :root[data-theme="dark"] .side-title { color: #f2f2f2; }
+    :root[data-theme="dark"] .how-list li, :root[data-theme="dark"] .limit-card p { color: #bfc3c8; }
+    :root[data-theme="dark"] .how-list b { color: #e0e0e0; }
+    :root[data-theme="dark"] .limit-card { border-color: #333; background: #121212; }
+    :root[data-theme="dark"] .limit-card .side-title svg { color: #f50514; }
+    :root[data-theme="dark"] .filter-button { border-color: #333; background: #151515; color: #bfc3c8; }
+    :root[data-theme="dark"] .filter-button:hover:not(:disabled) { border-color: rgba(245,5,20,.48); background: #231719; color: #f2f2f2; }
+    :root[data-theme="dark"] .filter-button[aria-pressed="true"] { border-color: #f50514; background: linear-gradient(110deg, #d90010, #f50514); color: #fff; box-shadow: 0 0 12px rgba(245,5,20,.2); }
+    :root[data-theme="dark"] .claim { border-color: #333; background: #151515; }
+    :root[data-theme="dark"] .claim:hover { border-color: #555; box-shadow: 0 10px 26px rgba(0,0,0,.4), 0 0 14px rgba(245,5,20,.08); }
+    :root[data-theme="dark"] .claim-text { color: #f2f2f2; }
+    :root[data-theme="dark"] .badge { background: #292929; color: #bfc3c8; }
+    :root[data-theme="dark"] .claim[data-verdict="supported"] .badge { background: #18372d; color: #79e0ad; }
+    :root[data-theme="dark"] .claim[data-verdict="unclear"] .badge { background: #3a2e1b; color: #ffd071; }
+    :root[data-theme="dark"] .claim[data-verdict="unsupported"] .badge { background: #3c252d; color: #ff9898; }
+    :root[data-theme="dark"] .reference-match { border-left-color: #555; background: #1c1c1c; color: #bfc3c8; }
+    :root[data-theme="dark"] .reference-match b { color: #a1a1a1; }
+    :root[data-theme="dark"] .secondary-button { border-color: #383838; background: #171717; color: #bfc3c8; }
+    :root[data-theme="dark"] .secondary-button:hover { border-color: #666; background: #222; }
+    :root[data-theme="dark"] .ambient { background: radial-gradient(34rem 23rem at 8% 12%, rgba(245,5,20,.09), transparent 72%), radial-gradient(28rem 22rem at 94% 31%, rgba(224,224,224,.035), transparent 70%); }
+    @media (max-width: 430px) { .top-actions { gap: 10px; } .top-note { font-size: 0; gap: 0; } .theme-toggle { padding: 0 8px; } .theme-label { display: none; } }
     #results:not([hidden]) { animation: rise-in .45s cubic-bezier(.2,.7,.25,1); }
     @media (max-width: 430px) { .top-actions { gap: 10px; } .top-note { font-size: 0; gap: 0; } .theme-toggle { padding: 0 8px; } .theme-label { display: none; } }
     @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } .side { grid-template-columns: 1fr 1fr; } }
