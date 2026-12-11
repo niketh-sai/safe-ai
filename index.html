@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check which parts of an AI answer are supported by a reference document.">
+  <title>Policy Answer Checker</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #172033; background: #f4f6fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 40px 18px; }
+    main { max-width: 900px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: clamp(1.7rem, 4vw, 2.3rem); }
+    .intro { margin: 0 0 26px; color: #536078; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    label { display: block; margin-bottom: 7px; font-weight: 650; }
+    textarea { display: block; width: 100%; min-height: 220px; padding: 13px; resize: vertical; border: 1px solid #cbd2df; border-radius: 9px; background: white; color: inherit; font: inherit; }
+    textarea:focus { outline: 3px solid #b8cbff; border-color: #4269d0; }
+    button { margin-top: 18px; padding: 11px 18px; border: 0; border-radius: 8px; background: #244fc2; color: white; font: inherit; font-weight: 650; cursor: pointer; }
+    button:disabled { opacity: .65; cursor: wait; }
+    #status { min-height: 24px; margin: 12px 0; color: #536078; }
+    #results { display: grid; gap: 11px; }
+    .claim { padding: 15px; border: 1px solid #dce1e9; border-left: 5px solid #78849a; border-radius: 9px; background: white; }
+    .claim[data-verdict="supported"] { border-left-color: #17804b; }
+    .claim[data-verdict="unclear"] { border-left-color: #c27b00; }
+    .claim[data-verdict="unsupported"] { border-left-color: #bd3b3b; }
+    .claim p { margin: 0 0 5px; }
+    .verdict { font-size: .83rem; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; }
+    .meta { color: #536078; font-size: .9rem; }
+    @media (max-width: 650px) { body { padding-top: 25px; } .fields { grid-template-columns: 1fr; } textarea { min-height: 160px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Policy Answer Checker</h1>
+    <p class="intro">Paste a reference document and an AI answer to see which answer claims the reference supports.</p>
+    <form id="checker-form">
+      <div class="fields">
+        <div>
+          <label for="reference">Reference document</label>
+          <textarea id="reference" name="reference" required placeholder="Paste the policy or reference text here…"></textarea>
+        </div>
+        <div>
+          <label for="answer">AI answer</label>
+          <textarea id="answer" name="answer" required placeholder="Paste the answer to check here…"></textarea>
+        </div>
+      </div>
+      <button id="submit" type="submit">Check answer</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="results" aria-label="Claim verdicts"></section>
+  </main>
+  <script>
+    const form = document.querySelector('#checker-form');
+    const button = document.querySelector('#submit');
+    const status = document.querySelector('#status');
+    const results = document.querySelector('#results');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      status.textContent = 'Checking…';
+      results.replaceChildren();
+      try {
+        const response = await fetch('/api/check', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            reference: document.querySelector('#reference').value,
+            answer: document.querySelector('#answer').value,
+          }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'The check could not be completed.');
+        if (!data.claims.length) {
+          status.textContent = 'No claims found. Add a sentence to the answer and try again.';
+          return;
+        }
+        status.textContent = `${data.claims.length} claim${data.claims.length === 1 ? '' : 's'} checked. Keyword coverage is a rough clue, not a probability.`;
+        for (const item of data.claims) {
+          const card = document.createElement('article');
+          card.className = 'claim';
+          card.dataset.verdict = item.verdict;
+          const claim = document.createElement('p');
+          claim.textContent = item.claim;
+          const label = document.createElement('p');
+          label.className = 'verdict';
+          label.textContent = `${item.verdict} · ${Math.round(item.score * 100)}% keyword coverage`;
+          card.append(claim, label);
+          if (item.closest_reference) {
+            const quote = document.createElement('p');
+            quote.className = 'meta';
+            quote.textContent = `Closest reference sentence: ${item.closest_reference}`;
+            card.append(quote);
+          }
+          results.append(card);
+        }
+      } catch (error) {
+        status.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
