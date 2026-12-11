@@ -3,9 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb">
+  <meta name="theme-color" id="theme-color" content="#f5f7fb">
   <meta name="description" content="Check which parts of an AI answer are supported by a reference document.">
   <title>ClaimCheck — Policy Answer Checker</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('claimcheck-theme');
+      document.documentElement.dataset.theme = savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch { document.documentElement.dataset.theme = 'light'; }
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -35,6 +41,11 @@
     .brand-mark svg { width: 18px; height: 18px; }
     .top-note { display: flex; align-items: center; gap: 8px; color: #566176; font-size: 12px; font-weight: 600; }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #20a06b; box-shadow: 0 0 0 3px #e2f5ec; }
+    .top-actions { display: flex; align-items: center; gap: 18px; }
+    .theme-toggle { min-height: 34px; padding: 0 10px; display: inline-flex; align-items: center; gap: 7px; border: 1px solid #e0e4ed; border-radius: 9px; background: rgba(255,255,255,.7); color: #526078; font-size: 11px; font-weight: 700; transition: background .18s, border-color .18s, color .18s, transform .18s; }
+    .theme-toggle:hover { transform: translateY(-1px); border-color: #bec6e5; background: #f5f4ff; color: #514fa8; }
+    .theme-toggle svg { width: 15px; height: 15px; }
+    .sun-icon { display: none; }
     main { max-width: 1160px; margin: 0 auto; padding: 48px 26px 64px; }
     .hero { max-width: 760px; margin-bottom: 30px; }
     .eyebrow { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 14px; color: #5c55c9; font-size: 11px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
@@ -43,6 +54,8 @@
     .hero-copy { max-width: 660px; margin: 14px 0 0; color: #657086; font-size: 16px; line-height: 1.65; }
     .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 18px; align-items: start; }
     .editor { position: relative; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 12px 35px rgba(41, 48, 95, .07); }
+    .editor { transition: border-color .2s, box-shadow .2s; }
+    .editor:hover { border-color: #cbd0ea; box-shadow: 0 16px 38px rgba(41, 48, 95, .1); }
     .editor::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, #6075ea, #8d68d6 56%, #d486b7); }
     .editor-head { min-height: 61px; padding: 15px 19px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #edf0f5; }
     .editor-title { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; }
@@ -65,6 +78,9 @@
     .hint svg { width: 15px; height: 15px; flex: 0 0 auto; margin-top: 1px; color: #7a8bad; }
     .primary-button { min-height: 43px; min-width: 156px; padding: 0 16px; display: inline-flex; justify-content: center; align-items: center; gap: 9px; border: 0; border-radius: 9px; background: linear-gradient(110deg, #4d5fdd, #6854ce); color: #fff; font-size: 13px; font-weight: 700; box-shadow: 0 4px 10px rgba(85, 87, 205, .24); transition: background .15s, transform .15s, box-shadow .15s; }
     .primary-button:hover:not(:disabled) { background: linear-gradient(110deg, #3c50cb, #5944bd); box-shadow: 0 6px 14px rgba(85, 87, 205, .3); transform: translateY(-1px); }
+    .primary-button { position: relative; overflow: hidden; }
+    .primary-button::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -42%; width: 24%; transform: rotate(22deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent); transition: left .45s ease; }
+    .primary-button:hover::after { left: 125%; }
     .primary-button:focus-visible, .text-button:focus-visible, .secondary-button:focus-visible { outline: 3px solid #a9bbfa; outline-offset: 2px; }
     .primary-button:disabled { opacity: .72; cursor: wait; }
     .primary-button svg { width: 16px; height: 16px; }
@@ -72,6 +88,8 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     .side { display: grid; gap: 13px; }
     .side-card { padding: 17px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    .side-card { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .side-card:hover { transform: translateY(-2px); border-color: #d3d4eb; box-shadow: 0 10px 24px rgba(44, 48, 94, .07); }
     .side-title { margin: 0 0 12px; color: #29354b; font-size: 12px; font-weight: 750; }
     .how-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 13px; }
     .how-list li { display: grid; grid-template-columns: 24px 1fr; gap: 9px; align-items: start; color: #6b768a; font-size: 11px; line-height: 1.5; }
@@ -93,6 +111,8 @@
     .result-actions { display: flex; gap: 7px; }
     .summary { margin-bottom: 13px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
     .summary-card { padding: 13px 15px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+    .summary-card { transition: transform .2s ease, box-shadow .2s ease; }
+    .summary-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(44, 48, 94, .08); }
     .summary-number { display: block; color: #1d2a42; font-size: 22px; font-weight: 750; line-height: 1.15; letter-spacing: -.04em; }
     .summary-label { display: flex; align-items: center; gap: 6px; margin-top: 5px; color: #758096; font-size: 11px; font-weight: 650; }
     .summary-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #99a2b1; }
@@ -136,8 +156,98 @@
     .reference-match b { display: block; margin-bottom: 2px; color: #8a94a5; font-size: 9px; letter-spacing: .07em; text-transform: uppercase; }
     .secondary-button { min-height: 34px; padding: 0 10px; display: inline-flex; align-items: center; gap: 7px; border: 1px solid #dce2ec; border-radius: 8px; background: white; color: #526078; font-size: 11px; font-weight: 700; }
     .secondary-button:hover { background: #f8f9fc; border-color: #c5cfdf; }
+    .theme-toggle:focus-visible, .filter-button:focus-visible { outline: 3px solid #a9bbfa; outline-offset: 2px; }
+    .ambient { position: fixed; z-index: 0; inset: 0; pointer-events: none; opacity: .56; background: radial-gradient(34rem 23rem at 8% 12%, rgba(122, 138, 244, .12), transparent 72%), radial-gradient(28rem 22rem at 94% 31%, rgba(201, 128, 213, .1), transparent 70%); animation: ambient-drift 18s ease-in-out infinite alternate; }
+    .topbar, main, footer { position: relative; z-index: 1; }
+    .hero { animation: rise-in .65s cubic-bezier(.2,.7,.25,1); }
+    .editor { animation: rise-in .7s .08s cubic-bezier(.2,.7,.25,1); }
+    .side-card:nth-child(1) { animation: rise-in .7s .16s cubic-bezier(.2,.7,.25,1); }
+    .side-card:nth-child(2) { animation: rise-in .7s .24s cubic-bezier(.2,.7,.25,1); }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes ambient-drift { from { transform: translate3d(-1.5%, -1%, 0) scale(1); } to { transform: translate3d(1.5%, 1%, 0) scale(1.04); } }
+    @keyframes dot-pulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(32,160,107,.14); } 50% { box-shadow: 0 0 0 6px rgba(32,160,107,0); } }
+    .status-dot { animation: dot-pulse 2.3s ease-out infinite; }
+    .claim { animation: claim-enter .4s; animation-delay: calc(var(--claim-index, 0) * 55ms); }
+    @keyframes claim-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .secondary-button svg { width: 14px; height: 14px; }
     footer { max-width: 1160px; margin: 0 auto; padding: 18px 26px 26px; border-top: 1px solid #e7ebf2; color: #9099a9; font-size: 10px; }
+    :root[data-theme="dark"] {
+      color-scheme: dark; color: #e9ecf7; background: #0c1020;
+      --ink: #e9ecf7; --muted: #a2acc1; --line: #2b3246; --blue: #8794ff; --blue-dark: #6d7af0;
+      --panel: #151a2a; --green: #67d9a1; --amber: #f1bf62; --red: #ff8585;
+    }
+    :root[data-theme="dark"] body { background: radial-gradient(ellipse at 12% 0%, rgba(92,102,217,.15), transparent 31rem), radial-gradient(ellipse at 92% 22%, rgba(152,91,182,.12), transparent 28rem), #0c1020; }
+    :root[data-theme="dark"] .topbar { border-color: #252b3d; background: rgba(14,18,31,.86); }
+    :root[data-theme="dark"] .brand { color: #eff1fb; }
+    :root[data-theme="dark"] .top-note { color: #a4aec2; }
+    :root[data-theme="dark"] .theme-toggle { border-color: #353c53; background: #1a2032; color: #c9d0e1; }
+    :root[data-theme="dark"] .theme-toggle:hover { border-color: #7077cb; background: #252b47; color: #e2e5ff; }
+    :root[data-theme="dark"] .moon-icon { display: none; }
+    :root[data-theme="dark"] .sun-icon { display: inline-flex; }
+    :root[data-theme="dark"] h1 { background-image: linear-gradient(100deg, #ecedff 5%, #aebaff 62%, #deb3f1); }
+    :root[data-theme="dark"] .hero-copy { color: #a2acc1; }
+    :root[data-theme="dark"] .editor { box-shadow: 0 16px 44px rgba(0,0,0,.22); }
+    :root[data-theme="dark"] .editor:hover { border-color: #555b8e; box-shadow: 0 18px 46px rgba(0,0,0,.32); }
+    :root[data-theme="dark"] .editor-head, :root[data-theme="dark"] .editor-foot { border-color: #2a3144; }
+    :root[data-theme="dark"] .editor-title { color: #e1e5f1; }
+    :root[data-theme="dark"] .editor-title svg { color: #9ba6c0; }
+    :root[data-theme="dark"] .text-button { color: #abb5ca; }
+    :root[data-theme="dark"] .text-button:hover { background: #252c42; color: #e1e5ff; }
+    :root[data-theme="dark"] label { color: #dce1ef; }
+    :root[data-theme="dark"] .field-number, :root[data-theme="dark"] .step-icon { background: #292e50; color: #b3bcff; }
+    :root[data-theme="dark"] .counter { color: #8994ab; }
+    :root[data-theme="dark"] textarea { border-color: #353c51; background: #101525; color: #e1e5f1; }
+    :root[data-theme="dark"] textarea::placeholder { color: #758099; }
+    :root[data-theme="dark"] textarea:hover { border-color: #606b91; }
+    :root[data-theme="dark"] textarea:focus { border-color: #8794ff; background: #12182a; box-shadow: 0 0 0 3px rgba(135,148,255,.15); }
+    :root[data-theme="dark"] .hint, :root[data-theme="dark"] .hint svg { color: #929db4; }
+    :root[data-theme="dark"] .side-card { border-color: #2b3246; background: #151a2a; }
+    :root[data-theme="dark"] .side-card:hover { border-color: #555b8e; box-shadow: 0 12px 28px rgba(0,0,0,.25); }
+    :root[data-theme="dark"] .side-title { color: #e0e4f0; }
+    :root[data-theme="dark"] .how-list li { color: #9ba6bc; }
+    :root[data-theme="dark"] .how-list b { color: #d6dced; }
+    :root[data-theme="dark"] .limit-card { border-color: #3a3452; background: #1b1a2c; }
+    :root[data-theme="dark"] .limit-card p { color: #a9a7c2; }
+    :root[data-theme="dark"] #message { color: #aeb8cc; }
+    :root[data-theme="dark"] #message[data-kind="error"] { border-color: #603b45; background: #2b1a25; color: #ff9d9d; }
+    :root[data-theme="dark"] .results-kicker { color: #9ca8c4; }
+    :root[data-theme="dark"] h2 { color: #e9ecf7; }
+    :root[data-theme="dark"] .results-note { color: #9ba6bc; }
+    :root[data-theme="dark"] .summary-card { border-color: #2c3449; background: #171d2d; }
+    :root[data-theme="dark"] .summary-card[data-verdict="supported"] { border-color: #245640; background: linear-gradient(135deg, #17251f, #18272a); }
+    :root[data-theme="dark"] .summary-card[data-verdict="unclear"] { border-color: #634d2c; background: linear-gradient(135deg, #282318, #28251d); }
+    :root[data-theme="dark"] .summary-card[data-verdict="unsupported"] { border-color: #663b43; background: linear-gradient(135deg, #2b1d27, #291c26); }
+    :root[data-theme="dark"] .summary-number { color: #f0f2fb; }
+    :root[data-theme="dark"] .summary-label { color: #a3aec2; }
+    :root[data-theme="dark"] .filter-button { border-color: #343b51; background: #171d2d; color: #abb5ca; }
+    :root[data-theme="dark"] .filter-button:hover:not(:disabled) { border-color: #666cb5; background: #252842; color: #e2e4ff; }
+    :root[data-theme="dark"] .filter-button[aria-pressed="true"] { border-color: #8790f5; background: linear-gradient(110deg, #606bda, #785ac7); color: white; }
+    :root[data-theme="dark"] .filter-count { background: rgba(255,255,255,.1); }
+    :root[data-theme="dark"] .claim { border-color: #2b3246; border-left-color: #626c82; background: #151a2a; box-shadow: 0 4px 14px rgba(0,0,0,.13); }
+    :root[data-theme="dark"] .claim:hover { border-color: #454d69; box-shadow: 0 10px 24px rgba(0,0,0,.3); }
+    :root[data-theme="dark"] .claim[data-verdict="supported"] { border-left-color: #45be83; }
+    :root[data-theme="dark"] .claim[data-verdict="unclear"] { border-left-color: #e8ad45; }
+    :root[data-theme="dark"] .claim[data-verdict="unsupported"] { border-left-color: #ef7378; }
+    :root[data-theme="dark"] .claim-text { color: #e0e5f1; }
+    :root[data-theme="dark"] .badge { background: #282e40; color: #c1c9da; }
+    :root[data-theme="dark"] .claim[data-verdict="supported"] .badge { background: #18372d; color: #79e0ad; }
+    :root[data-theme="dark"] .claim[data-verdict="unclear"] .badge { background: #3a2e1b; color: #ffd071; }
+    :root[data-theme="dark"] .claim[data-verdict="unsupported"] .badge { background: #3c252d; color: #ff9898; }
+    :root[data-theme="dark"] .track { background: #30374a; }
+    :root[data-theme="dark"] .coverage { color: #929db3; }
+    :root[data-theme="dark"] .claim[data-verdict="supported"] .coverage strong { color: #79e0ad; }
+    :root[data-theme="dark"] .claim[data-verdict="unclear"] .coverage strong { color: #ffd071; }
+    :root[data-theme="dark"] .claim[data-verdict="unsupported"] .coverage strong { color: #ff9898; }
+    :root[data-theme="dark"] .reference-match { border-left-color: #7771bd; background: linear-gradient(100deg, #202239, #1d2035); color: #aab3c7; }
+    :root[data-theme="dark"] .reference-match b { color: #a7a8d2; }
+    :root[data-theme="dark"] .secondary-button { border-color: #394158; background: #1b2132; color: #c4cde0; }
+    :root[data-theme="dark"] .secondary-button:hover { border-color: #626b91; background: #262d43; }
+    :root[data-theme="dark"] footer { border-color: #252b3d; color: #7f8aa2; }
+    :root[data-theme="dark"] .ambient { opacity: .75; }
+    :root[data-theme="dark"] .status-dot { box-shadow: 0 0 0 3px rgba(32,160,107,.18); }
+    .topbar, .editor, .side-card, textarea, .claim, .summary-card, .reference-match, .secondary-button, .theme-toggle, .text-button { transition-duration: .2s; }
+    #results:not([hidden]) { animation: rise-in .45s cubic-bezier(.2,.7,.25,1); }
+    @media (max-width: 430px) { .top-actions { gap: 10px; } .top-note { font-size: 0; gap: 0; } .theme-toggle { padding: 0 8px; } .theme-label { display: none; } }
     @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } .side { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 620px) {
       .topbar { height: 60px; }
@@ -168,13 +278,21 @@
   </style>
 </head>
 <body>
+  <div class="ambient" aria-hidden="true"></div>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="/" aria-label="ClaimCheck home">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span>ClaimCheck</span>
       </a>
-      <div class="top-note"><span class="status-dot" aria-hidden="true"></span>Deterministic checker</div>
+      <div class="top-actions">
+        <div class="top-note"><span class="status-dot" aria-hidden="true"></span>Deterministic checker</div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch theme">
+          <span class="moon-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20.2 15.2A8.4 8.4 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="sun-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span class="theme-label" id="theme-label">Dark theme</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -262,10 +380,25 @@
     const claimList = document.querySelector('#claim-list');
     const copyButton = document.querySelector('#copy-button');
     const downloadButton = document.querySelector('#download-button');
+    const themeToggle = document.querySelector('#theme-toggle');
+    const themeLabel = document.querySelector('#theme-label');
     const exampleReference = 'Orders ship within five business days. Refunds are available within 14 days for unopened items.';
     const exampleAnswer = 'Orders ship within five business days. We provide free overnight shipping. A refund may be available for items returned within 20 days.';
     let latestClaims = [];
     let activeFilter = 'all';
+
+    function setTheme(theme, persist = false) {
+      const dark = theme === 'dark';
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      themeLabel.textContent = dark ? 'Light theme' : 'Dark theme';
+      themeToggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      document.querySelector('#theme-color').content = dark ? '#0c1020' : '#f5f7fb';
+      if (persist) {
+        try { localStorage.setItem('claimcheck-theme', dark ? 'dark' : 'light'); }
+        catch { showMessage('Theme changed for this visit. Browser storage is unavailable.'); }
+      }
+    }
 
     function wordCount(value) {
       const trimmed = value.trim();
@@ -342,6 +475,7 @@
         const card = document.createElement('article');
         card.className = 'claim';
         card.dataset.verdict = item.verdict;
+        card.style.setProperty('--claim-index', index);
         const top = document.createElement('div');
         top.className = 'claim-top';
         const claimText = document.createElement('p');
@@ -446,6 +580,10 @@
       if (button && !button.disabled) applyFilter(button.dataset.filter);
     });
 
+    themeToggle.addEventListener('click', () => {
+      setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);
+    });
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       clearResults();
@@ -505,6 +643,7 @@
       showMessage('Report downloaded.');
     });
 
+    setTheme(document.documentElement.dataset.theme || 'light');
     updateCounts();
   </script>
 </body>
