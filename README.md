@@ -24,6 +24,10 @@ python checker.py --reference-file policy.txt --answer "Orders ship within five 
 
 There is also a Python function API: `check_answer(reference_text, answer_text)` in `checker.py`.
 
+## Web interface
+
+The Vercel app provides a browser interface at `/` and a JSON endpoint at `/api/check`. The interface includes an example input, verdict filters, a per-claim coverage view, and copy/download report actions. It uses the same deterministic checker as the CLI.
+
 ## How the checker works
 
 It splits the answer into sentences, removes common short function words, and compares each claim's remaining keywords with each individual reference sentence. The highest fraction of claim keywords found in one reference sentence determines the verdict: 75% or more is supported, 30% or less is unsupported, and the middle range is unclear. The score is a rough clue, not a probability.

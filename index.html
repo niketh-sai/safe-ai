@@ -11,38 +11,39 @@
       color-scheme: light;
       font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: #172033;
-      background: #f5f7fb;
+      background: #f6f7fc;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
       --ink: #172033;
       --muted: #667085;
-      --line: #e3e8f0;
-      --blue: #3158c9;
-      --blue-dark: #2446a8;
+      --line: #e2e6f0;
+      --blue: #4d5fdd;
+      --blue-dark: #3747bb;
       --panel: #fff;
       --green: #16794b;
       --amber: #9b6100;
       --red: #b43434;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; min-width: 320px; }
+    body { margin: 0; min-width: 320px; background: radial-gradient(ellipse at 12% 0%, rgba(107, 126, 244, .11), transparent 31rem), radial-gradient(ellipse at 92% 22%, rgba(181, 119, 229, .08), transparent 28rem), #f6f7fc; }
     button, textarea { font: inherit; }
     button { cursor: pointer; }
     .topbar { height: 68px; border-bottom: 1px solid #e7ebf2; background: rgba(255,255,255,.86); }
     .topbar-inner { max-width: 1160px; height: 100%; margin: 0 auto; padding: 0 26px; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 750; letter-spacing: -.02em; }
-    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 10px; background: #eaf0ff; color: var(--blue); }
+    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(140deg, #596bea, #8161d5); color: white; box-shadow: 0 4px 10px rgba(87, 97, 214, .23); }
     .brand-mark svg { width: 18px; height: 18px; }
     .top-note { display: flex; align-items: center; gap: 8px; color: #566176; font-size: 12px; font-weight: 600; }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #20a06b; box-shadow: 0 0 0 3px #e2f5ec; }
     main { max-width: 1160px; margin: 0 auto; padding: 48px 26px 64px; }
     .hero { max-width: 760px; margin-bottom: 30px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 14px; color: var(--blue); font-size: 11px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 14px; color: #5c55c9; font-size: 11px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
     .eyebrow svg { width: 15px; height: 15px; }
-    h1 { margin: 0; color: #121a2b; font-size: clamp(32px, 4.5vw, 46px); line-height: 1.08; letter-spacing: -.045em; }
+    h1 { margin: 0; color: #121a2b; background: linear-gradient(100deg, #17264d 5%, #4d5fca 67%, #8353ad); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: clamp(32px, 4.5vw, 46px); line-height: 1.08; letter-spacing: -.045em; }
     .hero-copy { max-width: 660px; margin: 14px 0 0; color: #657086; font-size: 16px; line-height: 1.65; }
     .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 18px; align-items: start; }
-    .editor { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 12px 35px rgba(25, 42, 75, .055); }
+    .editor { position: relative; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 12px 35px rgba(41, 48, 95, .07); }
+    .editor::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, #6075ea, #8d68d6 56%, #d486b7); }
     .editor-head { min-height: 61px; padding: 15px 19px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #edf0f5; }
     .editor-title { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; }
     .editor-title svg { width: 17px; height: 17px; color: #78849a; }
@@ -53,7 +54,7 @@
     .input-card { min-width: 0; }
     .field-top { min-height: 27px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     label { display: flex; align-items: center; gap: 8px; color: #26324a; font-size: 13px; font-weight: 700; }
-    .field-number { width: 21px; height: 21px; display: inline-grid; place-items: center; border-radius: 7px; background: #f0f3f8; color: #69768b; font-size: 11px; font-weight: 750; }
+    .field-number { width: 21px; height: 21px; display: inline-grid; place-items: center; border-radius: 7px; background: #eef0ff; color: #5962c7; font-size: 11px; font-weight: 750; }
     .counter { color: #8892a4; font-size: 11px; white-space: nowrap; }
     textarea { width: 100%; min-height: 238px; display: block; padding: 14px 14px; resize: vertical; border: 1px solid #dce2ec; border-radius: 10px; outline: none; background: #fcfdff; color: #27334a; font-size: 13px; line-height: 1.65; transition: border-color .16s, box-shadow .16s, background .16s; }
     textarea::placeholder { color: #a0a9b8; }
@@ -62,8 +63,8 @@
     .editor-foot { padding: 15px 19px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid #edf0f5; }
     .hint { display: flex; align-items: flex-start; gap: 8px; max-width: 390px; color: #788398; font-size: 11px; line-height: 1.5; }
     .hint svg { width: 15px; height: 15px; flex: 0 0 auto; margin-top: 1px; color: #7a8bad; }
-    .primary-button { min-height: 43px; min-width: 156px; padding: 0 16px; display: inline-flex; justify-content: center; align-items: center; gap: 9px; border: 0; border-radius: 9px; background: var(--blue); color: #fff; font-size: 13px; font-weight: 700; box-shadow: 0 3px 7px rgba(49, 88, 201, .18); transition: background .15s, transform .15s, box-shadow .15s; }
-    .primary-button:hover:not(:disabled) { background: var(--blue-dark); box-shadow: 0 5px 12px rgba(49, 88, 201, .22); transform: translateY(-1px); }
+    .primary-button { min-height: 43px; min-width: 156px; padding: 0 16px; display: inline-flex; justify-content: center; align-items: center; gap: 9px; border: 0; border-radius: 9px; background: linear-gradient(110deg, #4d5fdd, #6854ce); color: #fff; font-size: 13px; font-weight: 700; box-shadow: 0 4px 10px rgba(85, 87, 205, .24); transition: background .15s, transform .15s, box-shadow .15s; }
+    .primary-button:hover:not(:disabled) { background: linear-gradient(110deg, #3c50cb, #5944bd); box-shadow: 0 6px 14px rgba(85, 87, 205, .3); transform: translateY(-1px); }
     .primary-button:focus-visible, .text-button:focus-visible, .secondary-button:focus-visible { outline: 3px solid #a9bbfa; outline-offset: 2px; }
     .primary-button:disabled { opacity: .72; cursor: wait; }
     .primary-button svg { width: 16px; height: 16px; }
@@ -75,7 +76,7 @@
     .how-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 13px; }
     .how-list li { display: grid; grid-template-columns: 24px 1fr; gap: 9px; align-items: start; color: #6b768a; font-size: 11px; line-height: 1.5; }
     .how-list b { display: block; margin-bottom: 2px; color: #38445a; font-size: 11px; }
-    .step-icon { width: 23px; height: 23px; display: grid; place-items: center; border-radius: 7px; background: #f0f3fb; color: #5470c5; font-size: 10px; font-weight: 800; }
+    .step-icon { width: 23px; height: 23px; display: grid; place-items: center; border-radius: 7px; background: #eef0ff; color: #5962c7; font-size: 10px; font-weight: 800; }
     .limit-card { border-color: #e8e7f4; background: #fafaff; }
     .limit-card .side-title { display: flex; align-items: center; gap: 7px; }
     .limit-card .side-title svg { width: 15px; height: 15px; color: #8072bf; }
@@ -89,16 +90,31 @@
     .results-kicker { margin: 0 0 4px; color: #77839a; font-size: 10px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
     h2 { margin: 0; color: #182238; font-size: 22px; letter-spacing: -.025em; }
     .results-note { margin: 5px 0 0; color: #788398; font-size: 12px; }
+    .result-actions { display: flex; gap: 7px; }
     .summary { margin-bottom: 13px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
     .summary-card { padding: 13px 15px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
     .summary-number { display: block; color: #1d2a42; font-size: 22px; font-weight: 750; line-height: 1.15; letter-spacing: -.04em; }
     .summary-label { display: flex; align-items: center; gap: 6px; margin-top: 5px; color: #758096; font-size: 11px; font-weight: 650; }
     .summary-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #99a2b1; }
+    .summary-card[data-verdict="supported"] { border-color: #cce8d8; background: linear-gradient(135deg, #fff, #f5fcf8); }
+    .summary-card[data-verdict="unclear"] { border-color: #f0dfbd; background: linear-gradient(135deg, #fff, #fffbf2); }
+    .summary-card[data-verdict="unsupported"] { border-color: #f0d1d1; background: linear-gradient(135deg, #fff, #fff7f6); }
     .summary-card[data-verdict="supported"] .summary-label::before { background: #21a16b; }
     .summary-card[data-verdict="unclear"] .summary-label::before { background: #e2a22b; }
     .summary-card[data-verdict="unsupported"] .summary-label::before { background: #d65b5b; }
+    .filter-bar { margin: 0 0 12px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .filter-button { min-height: 30px; padding: 0 11px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #e0e4ed; border-radius: 20px; background: rgba(255,255,255,.82); color: #667187; font-size: 10px; font-weight: 700; transition: .15s ease; }
+    .filter-button:hover:not(:disabled) { border-color: #c5cae9; background: #f6f5ff; color: #514fa8; }
+    .filter-button[aria-pressed="true"] { border-color: #5b61cf; background: #565fcf; color: #fff; box-shadow: 0 3px 7px rgba(80,87,194,.18); }
+    .filter-button:disabled { opacity: .48; cursor: default; }
+    .filter-count { min-width: 16px; padding: 0 4px; border-radius: 9px; background: rgba(124, 133, 154, .12); text-align: center; font-size: 9px; }
+    .filter-button[aria-pressed="true"] .filter-count { background: rgba(255,255,255,.2); }
     .claim-list { display: grid; gap: 10px; }
-    .claim { padding: 15px 17px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 3px 10px rgba(25,42,75,.025); }
+    .claim { padding: 15px 17px; border: 1px solid var(--line); border-left: 3px solid #aab2c2; border-radius: 12px; background: #fff; box-shadow: 0 3px 10px rgba(25,42,75,.025); transition: transform .14s, box-shadow .14s; }
+    .claim:hover { transform: translateY(-1px); box-shadow: 0 7px 16px rgba(38,47,89,.07); }
+    .claim[data-verdict="supported"] { border-left-color: #2b9b68; }
+    .claim[data-verdict="unclear"] { border-left-color: #dfa02e; }
+    .claim[data-verdict="unsupported"] { border-left-color: #d45d5d; }
     .claim-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
     .claim-text { margin: 0; color: #28334a; font-size: 13px; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
     .badge { flex: 0 0 auto; padding: 4px 8px; display: inline-flex; align-items: center; gap: 5px; border-radius: 20px; background: #f0f2f6; color: #5e697b; font-size: 10px; font-weight: 750; text-transform: capitalize; }
@@ -112,8 +128,11 @@
     .claim[data-verdict="supported"] .fill { background: #36a874; }
     .claim[data-verdict="unclear"] .fill { background: #e1a333; }
     .claim[data-verdict="unsupported"] .fill { background: #d66b6b; }
+    .claim[data-verdict="supported"] .coverage strong { color: #16794b; }
+    .claim[data-verdict="unclear"] .coverage strong { color: #9b6100; }
+    .claim[data-verdict="unsupported"] .coverage strong { color: #b43434; }
     .coverage strong { color: #667187; font-weight: 700; }
-    .reference-match { margin: 11px 0 0; padding: 9px 11px; border-left: 2px solid #d8deeb; border-radius: 0 6px 6px 0; background: #f8f9fc; color: #727e92; font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; }
+    .reference-match { margin: 11px 0 0; padding: 9px 11px; border-left: 2px solid #b8b7e5; border-radius: 0 6px 6px 0; background: linear-gradient(100deg, #f7f7ff, #fafaff); color: #727e92; font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; }
     .reference-match b { display: block; margin-bottom: 2px; color: #8a94a5; font-size: 9px; letter-spacing: .07em; text-transform: uppercase; }
     .secondary-button { min-height: 34px; padding: 0 10px; display: inline-flex; align-items: center; gap: 7px; border: 1px solid #dce2ec; border-radius: 8px; background: white; color: #526078; font-size: 11px; font-weight: 700; }
     .secondary-button:hover { background: #f8f9fc; border-color: #c5cfdf; }
@@ -134,6 +153,8 @@
       .primary-button { width: 100%; }
       .side { grid-template-columns: 1fr; }
       .results-header { align-items: flex-start; flex-direction: column; }
+      .result-actions { width: 100%; }
+      .result-actions .secondary-button { flex: 1; justify-content: center; }
       .summary { gap: 7px; }
       .summary-card { padding: 11px 10px; }
       .summary-number { font-size: 19px; }
@@ -211,9 +232,18 @@
     <section id="results" aria-labelledby="results-title" hidden>
       <div class="results-header">
         <div><p class="results-kicker">Check complete</p><h2 id="results-title">Claim verdicts</h2><p class="results-note" id="results-note"></p></div>
-        <button class="secondary-button" id="copy-button" type="button" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7"/></svg>Copy summary</button>
+        <div class="result-actions">
+          <button class="secondary-button" id="copy-button" type="button" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7"/></svg>Copy report</button>
+          <button class="secondary-button" id="download-button" type="button" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</button>
+        </div>
       </div>
       <div class="summary" id="summary" aria-label="Verdict totals"></div>
+      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter claims by verdict">
+        <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count" id="count-all">0</span></button>
+        <button class="filter-button" type="button" data-filter="supported" aria-pressed="false">Supported <span class="filter-count" id="count-supported">0</span></button>
+        <button class="filter-button" type="button" data-filter="unclear" aria-pressed="false">Unclear <span class="filter-count" id="count-unclear">0</span></button>
+        <button class="filter-button" type="button" data-filter="unsupported" aria-pressed="false">Unsupported <span class="filter-count" id="count-unsupported">0</span></button>
+      </div>
       <div class="claim-list" id="claim-list"></div>
     </section>
   </main>
@@ -231,9 +261,11 @@
     const summary = document.querySelector('#summary');
     const claimList = document.querySelector('#claim-list');
     const copyButton = document.querySelector('#copy-button');
+    const downloadButton = document.querySelector('#download-button');
     const exampleReference = 'Orders ship within five business days. Refunds are available within 14 days for unopened items.';
     const exampleAnswer = 'Orders ship within five business days. We provide free overnight shipping. A refund may be available for items returned within 20 days.';
     let latestClaims = [];
+    let activeFilter = 'all';
 
     function wordCount(value) {
       const trimmed = value.trim();
@@ -250,7 +282,9 @@
       summary.replaceChildren();
       claimList.replaceChildren();
       copyButton.hidden = true;
+      downloadButton.hidden = true;
       latestClaims = [];
+      activeFilter = 'all';
     }
 
     function showMessage(text, kind = 'info') {
@@ -277,6 +311,16 @@
       latestClaims = claims;
       const totals = { supported: 0, unclear: 0, unsupported: 0 };
       for (const claim of claims) if (Object.hasOwn(totals, claim.verdict)) totals[claim.verdict]++;
+      document.querySelector('#count-all').textContent = claims.length;
+      for (const verdict of ['supported', 'unclear', 'unsupported']) {
+        const filterButton = document.querySelector(`[data-filter="${verdict}"]`);
+        document.querySelector(`#count-${verdict}`).textContent = totals[verdict];
+        filterButton.disabled = totals[verdict] === 0;
+        filterButton.setAttribute('aria-pressed', 'false');
+      }
+      const allFilter = document.querySelector('[data-filter="all"]');
+      allFilter.disabled = false;
+      allFilter.setAttribute('aria-pressed', 'true');
 
       summary.replaceChildren();
       for (const verdict of ['supported', 'unclear', 'unsupported']) {
@@ -340,7 +384,36 @@
 
       document.querySelector('#results-note').textContent = `${claims.length} claim${claims.length === 1 ? '' : 's'} checked · keyword coverage is a rough clue, not a probability.`;
       copyButton.hidden = claims.length === 0;
+      downloadButton.hidden = claims.length === 0;
       results.hidden = false;
+    }
+
+    function applyFilter(filter) {
+      activeFilter = filter;
+      document.querySelectorAll('.filter-button').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+      });
+      document.querySelectorAll('.claim-list .claim').forEach((card) => {
+        card.hidden = filter !== 'all' && card.dataset.verdict !== filter;
+      });
+    }
+
+    function buildReport() {
+      const totals = { supported: 0, unclear: 0, unsupported: 0 };
+      for (const item of latestClaims) if (Object.hasOwn(totals, item.verdict)) totals[item.verdict]++;
+      const lines = [
+        'ClaimCheck report',
+        `${latestClaims.length} claims checked`,
+        `Supported: ${totals.supported} · Unclear: ${totals.unclear} · Unsupported: ${totals.unsupported}`,
+        'Keyword coverage is a rough clue, not a probability.',
+        '',
+      ];
+      latestClaims.forEach((item, index) => {
+        lines.push(`${index + 1}. [${item.verdict.toUpperCase()} · ${Math.round((Number(item.score) || 0) * 100)}% keyword coverage] ${item.claim}`);
+        if (item.closest_reference) lines.push(`   Closest reference: ${item.closest_reference}`);
+        lines.push('');
+      });
+      return lines.join('\n');
     }
 
     for (const field of [reference, answer]) {
@@ -366,6 +439,11 @@
       clearResults();
       showMessage('Inputs cleared.');
       reference.focus();
+    });
+
+    document.querySelector('#filter-bar').addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-filter]');
+      if (button && !button.disabled) applyFilter(button.dataset.filter);
     });
 
     form.addEventListener('submit', async (event) => {
@@ -406,13 +484,25 @@
     });
 
     copyButton.addEventListener('click', async () => {
-      const report = latestClaims.map((item, index) => `${index + 1}. [${item.verdict.toUpperCase()} · ${Math.round((Number(item.score) || 0) * 100)}% keyword coverage] ${item.claim}${item.closest_reference ? `\n   Closest reference: ${item.closest_reference}` : ''}`).join('\n\n');
       try {
-        await navigator.clipboard.writeText(report);
-        showMessage('Summary copied to clipboard.');
+        await navigator.clipboard.writeText(buildReport());
+        showMessage('Report copied to clipboard.');
       } catch {
         showMessage('Could not access the clipboard. Select and copy the results manually.', 'error');
       }
+    });
+
+    downloadButton.addEventListener('click', () => {
+      const blob = new Blob([buildReport()], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'claimcheck-report.txt';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      showMessage('Report downloaded.');
     });
 
     updateCounts();
